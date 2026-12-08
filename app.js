@@ -1932,6 +1932,10 @@ function summarizeMemberTime(entries) {
 
 function renderMemberStats(stats) {
   const maxHours = Math.max(0, ...stats.map((item) => item.total));
+  const team = { name: "Team total", total: stats.reduce((sum, item) => sum + item.total, 0) };
+  MEMBER_STATS_CATEGORIES.forEach((category) => {
+    team[category] = stats.reduce((sum, item) => sum + item[category], 0);
+  });
   els.memberStatsInfo.textContent = `${stats.length} members`;
   els.memberStatsChart.innerHTML = stats.map((item) => {
     const width = maxHours ? Math.min(100, item.total / maxHours * 100) : 0;
@@ -1945,7 +1949,7 @@ function renderMemberStats(stats) {
       <strong>${formatHours(item.total)}</strong>
     </div>`;
   }).join("");
-  els.memberStatsRows.innerHTML = stats.map((item) => `<tr>
+  els.memberStatsRows.innerHTML = [...stats, team].map((item) => `<tr${item === team ? ' class="member-stats-team-total"' : ""}>
     <th scope="row">${escapeHtml(item.name)}</th>
     ${MEMBER_STATS_CATEGORIES.map((category) => `<td>${formatHours(item[category])} (${item.total ? Math.round(item[category] / item.total * 100) : 0}%)</td>`).join("")}
     <td><strong>${formatHours(item.total)}</strong></td>

@@ -822,6 +822,12 @@ h2 {
   text-transform: none;
 }
 
+.member-stats-team-total {
+  background: var(--surface-soft);
+  border-top: 2px solid var(--line);
+  font-weight: 700;
+}
+
 table {
   width: 100%;
   min-width: 980px;

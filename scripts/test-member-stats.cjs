@@ -108,15 +108,24 @@ vm.runInContext(`${constants}\n${code}`, context);
 
   context.renderMemberStats(stats);
   assert.equal((els.memberStatsChart.innerHTML.match(/member-stats-chart-row/g) || []).length, 6);
-  assert.equal((els.memberStatsRows.innerHTML.match(/<tr>/g) || []).length, 6);
+  assert.equal((els.memberStatsRows.innerHTML.match(/<tr/g) || []).length, 7);
   assert(els.memberStatsChart.innerHTML.includes("50.5 h"));
   assert(els.memberStatsRows.innerHTML.includes("2 h (40%)"));
   assert(els.memberStatsRows.innerHTML.includes("3 h (60%)"));
   assert(els.memberStatsRows.innerHTML.includes("50.5 h (100%)"));
+  const teamRow = els.memberStatsRows.innerHTML.match(/<tr class="member-stats-team-total">([\s\S]*?)<\/tr>/)?.[1];
+  assert(teamRow);
+  assert(teamRow.includes("Team total"));
+  assert(teamRow.includes("0.3 h (0%)"));
+  assert(teamRow.includes("52.5 h (84%)"));
+  assert(teamRow.includes("3 h (5%)"));
+  assert(teamRow.includes("4 h (6%)"));
+  assert(teamRow.includes("2.5 h (4%)"));
+  assert(teamRow.includes("62.3 h"));
   assert([...els.memberStatsChart.innerHTML.matchAll(/width:([\d.]+)%/g)].every((match) => Number(match[1]) <= 100));
 
   context.renderMemberStats(context.summarizeMemberTime([]));
   assert(!els.memberStatsChart.innerHTML.includes("NaN") && !els.memberStatsChart.innerHTML.includes("Infinity"));
-  assert.equal((els.memberStatsRows.innerHTML.match(/0 h \(0%\)/g) || []).length, 30);
+  assert.equal((els.memberStatsRows.innerHTML.match(/0 h \(0%\)/g) || []).length, 35);
   console.log("PASS: member activity totals, date range and defaults, pagination, chart and table, zero hours.");
 })().catch((error) => { console.error(error); process.exitCode = 1; });

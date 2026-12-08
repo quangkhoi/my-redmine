@@ -614,7 +614,7 @@ function computeDevPic(issue, families) {
   const group = (openTickets.length > 0 ? openTickets : devTickets)
     .slice()
     .sort((a, b) => Number(a.id) - Number(b.id));
-  return group.map((ticket) => (ticket.assigned_to && ticket.assigned_to.name) || "-").join(", ");
+  return [...new Set(group.map((ticket) => (ticket.assigned_to && ticket.assigned_to.name) || "-"))].join(", ");
 }
 
 async function refreshDevPics() {
